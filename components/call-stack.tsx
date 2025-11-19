@@ -1,11 +1,11 @@
 import { RenderIf } from "@/utils/render-if";
 import { Badge } from "./ui/badge";
 import { AnimatePresence, motion } from "framer-motion";
+import { useSelector } from "react-redux";
+import { selectCallStack } from "@/store/js-engine-selectors";
 
 function CallStack() {
-  // const { callStack } = useJsEngineContext();
-
-  const callStack: any = []
+  const callStack = useSelector(selectCallStack)
 
   return (
     <div className="w-1/2 relative p-1 bg-linear-to-r from-red-500 via-orange-500 to-yellow-500 rounded">

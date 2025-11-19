@@ -1,6 +1,8 @@
+import { selectConsoleLogs } from "@/store/js-engine-selectors";
 import { Badge } from "./ui/badge";
 import type { IConsoleLog } from "@/types/js-engine";
 import { RenderIf } from "@/utils/render-if";
+import { useSelector } from "react-redux";
 
 const consoleLogColors: Record<IConsoleLog["type"], string> = {
   log: "text-green-400",
@@ -10,8 +12,7 @@ const consoleLogColors: Record<IConsoleLog["type"], string> = {
 };
 
 function Console() {
-  // const { consoleLogs } = useJsEngineContext();
-  const consoleLogs: any = []
+  const consoleLogs = useSelector(selectConsoleLogs);
 
   return (
     <div className="h-1/3 bg-black relative">

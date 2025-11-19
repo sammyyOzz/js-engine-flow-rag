@@ -1,4 +1,7 @@
 import { RootState } from ".";
 
-export const selectCallStack = (root: RootState) => root.jsEngine.callStack;
-export const selectConsoleLogs = (root: RootState) => root.jsEngine.consoleLogs;
+export const selectCallStack = (root: RootState) => root.jsEngine.present.callStack;
+export const selectConsoleLogs = (root: RootState) => root.jsEngine.present.consoleLogs;
+
+export const selectCanUndo = (root: RootState) => root.jsEngine.past.length;
+export const selectCanRedo = (root: RootState) => root.jsEngine.future.length;

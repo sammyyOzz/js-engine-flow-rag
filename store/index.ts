@@ -1,13 +1,16 @@
 import { configureStore } from '@reduxjs/toolkit'
 import jsEngineReducer from './js-engine.slice'
+import undoable from 'redux-undo';
+import { batchGroupBy } from './batch-group-by';
 
 export const store = configureStore({
   reducer: {
-    jsEngine: jsEngineReducer,
+    jsEngine: undoable(jsEngineReducer, {
+      groupBy: batchGroupBy.init([]),
+    }),
   },
 })
 
-// Infer the `RootState` and `AppDispatch` types from the store itself
 export type RootState = ReturnType<typeof store.getState>
-// Inferred type: {posts: PostsState, comments: CommentsState, users: UsersState}
+
 export type AppDispatch = typeof store.dispatch
