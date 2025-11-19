@@ -1,13 +1,21 @@
-import { ICallStackItem, IConsoleLog } from '@/types/js-engine'
+import { simpleCode } from '@/constants/code-samples';
+import { ILocation } from '@/types/abstract-syntax-tree'
+import { ICallStackItem, IConsoleLog, IExecutionStep } from '@/types/js-engine'
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 
 export interface InitialState {
+  sourceCode: string;
+  executionSteps: IExecutionStep[],
+  highlightLocation: ILocation | null,
   callStack: ICallStackItem[],
   consoleLogs: IConsoleLog[]
 }
 
 const initialState: InitialState = {
+  sourceCode: simpleCode,
+  executionSteps: [],
+  highlightLocation: null,
   callStack: [],
   consoleLogs: [],
 }
@@ -16,6 +24,18 @@ export const jsEngineSlice = createSlice({
   name: 'js-engine',
   initialState,
   reducers: {
+    setSourceCode(state, action: PayloadAction<string>) {
+      state.sourceCode = action.payload;
+    },
+
+    setExecutionSteps(state, action: PayloadAction<IExecutionStep[]>) {
+      state.executionSteps = action.payload;
+    },
+
+    setHighlightLocation(state, action: PayloadAction<ILocation | null>) {
+      state.highlightLocation = action.payload;
+    },
+
     // ========================================================================================
     // call stack
     // ========================================================================================
@@ -43,6 +63,9 @@ export const jsEngineSlice = createSlice({
 })
 
 export const {
+  setSourceCode,
+  setExecutionSteps,
+  setHighlightLocation,
   addToCallStack,
   removeFromCallStack,
   addToConsoleLog,

@@ -7,25 +7,9 @@ import TwinArrows from "@/components/icons/twin-arrows";
 import Navbar from "@/components/navbar";
 import { Badge } from "@/components/ui/badge";
 import { store } from "@/store";
-import { useRef, useState } from "react";
 import { Provider } from "react-redux";
 
 export default function Home() {
-  const [source, setSource] = useState("");
-
-  const handleSourceChange = (value: string) => {
-    // 
-  }
-
-  const [editorIsReady, setEditorIsReady] = useState(false);
-
-  const editorRef = useRef<any>(null);
-
-  const handleMount = (editor: any) => {
-    editorRef.current = editor;
-    setEditorIsReady(true);
-  };
-
   return (
     <Provider store={store}>
       <div className="flex flex-col h-screen gap-5 bg-gray-700">
@@ -36,11 +20,7 @@ export default function Home() {
             {/* column 1 */}
             <div className="flex flex-col gap-4 w-1/2">
               <div className="h-2/3">
-                <CodeEditor
-                  value={source}
-                  handleChange={(value) => handleSourceChange(value || "")}
-                  onMount={handleMount}
-                />
+                <CodeEditor />
               </div>
               <Console />
             </div>

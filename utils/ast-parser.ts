@@ -84,4 +84,4 @@ class ASTParser {
   }
 }
 
-export default new ASTParser();
+export default ASTParser;
