@@ -24,15 +24,9 @@ export interface IConsoleLog {
 }
 
 export interface IExecutionState {
-  steps: IExecutionStep[];
   currentIndex: number;
   isRunning: boolean;
   canStepForward: boolean;
   canStepBackward: boolean;
-  highlightLocation: ILocation | null;
+  step: IExecutionStep | null;
 }
-
-// listeners
-export type TConsoleListener = (logs: IConsoleLog[]) => void;
-export type TCallStackListener = (stack: ICallStackItem[]) => void;
-export type TExecutionListener = (state: IExecutionState) => void;
